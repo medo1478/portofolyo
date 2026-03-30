@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | DEVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/67369399-ff0a-4a4d-af85-708542115756.jpg" alt="Devo Logo">
+        DEVO
+      </a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item ms-lg-3">
+              <a href="cart.html" class="nav-link glass d-flex align-items-center justify-content-center" style="border-radius: 50%; width: 45px; height: 45px; position: relative; background: #fff;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span class="cart-badge badge rounded-pill bg-danger" style="position: absolute; top: -5px; right: -5px; font-size: 0.6rem; display: none;">0</span>
+              </a>
+            </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5 mt-5">
+    <div class="row g-5 animate-in">
+        <div class="col-lg-7">
+            <h2 class="fw-800 mb-4">Shipping Details</h2>
+            <form id="checkout-form" class="glass p-5 rounded-5 border border-secondary border-opacity-10 shadow-lg" style="background: #fff;">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small text-uppercase fw-bold">First Name</label>
+                        <input type="text" class="form-control py-3" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small text-uppercase fw-bold">Last Name</label>
+                        <input type="text" class="form-control py-3" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small text-uppercase fw-bold">Email Address</label>
+                        <input type="email" class="form-control py-3" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small text-uppercase fw-bold">Street Address</label>
+                        <input type="text" class="form-control py-3" placeholder="123 Street Ave, City" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small text-uppercase fw-bold">City</label>
+                        <input type="text" class="form-control py-3" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted small text-uppercase fw-bold">Phone Number</label>
+                        <input type="tel" class="form-control py-3" placeholder="+20 1XX XXX XXXX" required>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-top border-secondary border-opacity-25">
+                    <h5 class="fw-bold mb-4">Payment Method</h5>
+                    <div class="form-check glass p-3 rounded-3 mb-3 d-flex align-items-center gap-3" style="background: rgba(250, 102, 3, 0.05);">
+                        <input class="form-check-input ms-0" type="radio" name="paymentMethod" id="cod" checked>
+                        <label class="form-check-label mb-0" for="cod">Cash on Delivery</label>
+                    </div>
+                    <div class="form-check glass p-3 rounded-3 opacity-50 d-flex align-items-center gap-3" style="cursor: not-allowed; background: #f9fafb;">
+                        <input class="form-check-input ms-0" type="radio" name="paymentMethod" id="card" disabled>
+                        <label class="form-check-label mb-0" for="card">Credit Card (Coming Soon)</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100 py-3 mt-5 fs-5">Place Order</button>
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            <h2 class="fw-800 mb-4">Order Summary</h2>
+            <div id="checkout-summary" class="glass p-5 rounded-5 border border-primary border-opacity-10 shadow-lg" style="background: #fff;">
+                <!-- Summary content -->
+            </div>
+            
+            <div class="mt-4 p-4 glass rounded-4 border border-secondary border-opacity-10" style="background: #fff;">
+                <div class="d-flex align-items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <div>
+                        <p class="fw-bold mb-1">Business Simulation</p>
+                        <p class="text-muted small mb-0">This checkout is part of a university project. No real payment will be processed. All orders are simulations for testing purposes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const summary = document.getElementById('checkout-summary');
+        const form = document.getElementById('checkout-form');
+
+        if (cart.length === 0) {
+            window.location.href = 'cart.html';
+            return;
+        }
+
+        let subtotal = 0;
+        let itemsHtml = '<div class="mb-4">';
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            subtotal += itemTotal;
+            itemsHtml += `
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-3 overflow-hidden bg-dark" style="width: 50px; height: 50px;">
+                            <img src="${item.image}" alt="${item.name}" class="w-100 h-100 object-fit-cover shadow-sm">
+                        </div>
+                        <div>
+                            <p class="mb-0 fw-bold small">${item.name}</p>
+                            <p class="mb-0 text-muted small">Qty: ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <p class="mb-0 fw-bold small">${itemTotal} EGP</p>
+                </div>
+            `;
+        });
+
+        const shipping = subtotal > 1500 ? 0 : 100;
+        const total = subtotal + shipping;
+
+        itemsHtml += `</div>
+            <div class="border-top border-secondary border-opacity-25 pt-4 mt-4">
+                <div class="d-flex justify-content-between mb-2 text-muted small">
+                    <span>Subtotal</span>
+                    <span>${subtotal} EGP</span>
+                </div>
+                <div class="d-flex justify-content-between mb-4 text-muted small">
+                    <span>Shipping</span>
+                    <span>${shipping === 0 ? 'FREE' : shipping + ' EGP'}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 align-items-center">
+                    <span class="fs-4 fw-bold">Total</span>
+                    <span class="fs-4 fw-bold text-primary">${total} EGP</span>
+                </div>
+            </div>
+        `;
+
+        summary.innerHTML = itemsHtml;
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate successful order
+            cart = [];
+            saveCart();
+            updateCartCount();
+            
+            // Show success screen
+            document.querySelector('.container').innerHTML = `
+                <div class="text-center py-5 animate-in">
+                    <div class="glass p-5 rounded-5 shadow-lg d-inline-block" style="max-width: 600px;">
+                        <div class="mb-4 d-flex justify-content-center">
+                            <div class="rounded-circle bg-success bg-opacity-25 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#2ecc71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                        </div>
+                        <h1 class="fw-800 mb-3">Order Received!</h1>
+                        <p class="text-muted mb-4 fs-5">Thank you for your order. Your order ID is <strong>#DEVO-${Math.floor(Math.random() * 90000) + 10000}</strong>. We'll process your order shortly.</p>
+                        <a href="index.html" class="btn btn-primary-custom px-5 py-3">Back to Homepage</a>
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0, 0);
+        });
+    });
+  </script>
+</body>
+</html>

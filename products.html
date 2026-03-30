@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | DEVO Premium Collections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/67369399-ff0a-4a4d-af85-708542115756.jpg" alt="Devo Logo">
+        DEVO
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a href="cart.html" class="nav-link glass d-flex align-items-center justify-content-center" style="border-radius: 50%; width: 45px; height: 45px; position: relative; background: #fff;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span class="cart-badge badge rounded-pill bg-danger" style="position: absolute; top: -5px; right: -5px; font-size: 0.6rem; display: none;">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 animate-in">
+        <h1 class="fw-800" style="font-size: 3.5rem;">The Collection</h1>
+        <p class="text-muted">Explore our full range of curated luxury pieces.</p>
+      </div>
+
+      <div class="row mb-5 animate-in">
+        <div class="col-md-6 offset-md-3">
+          <div class="glass p-2 rounded-4 d-flex gap-2" style="background: #fff;">
+            <input type="text" id="searchInput" class="form-control border-0 bg-transparent px-4" placeholder="Search products..." style="box-shadow: none;">
+            <select id="categoryFilter" class="form-select border-0 bg-transparent" style="width: 150px; box-shadow: none;">
+                <option value="all">All Categories</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Outerwear">Outerwear</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="products-grid" class="row g-4 animate-in">
+        <!-- Products will be injected here -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 mt-5 border-top border-light-subtle bg-light">
+    <!-- Footer -->
+    <div class="container">
+      <div class="row g-4 text-center text-md-start">
+        <div class="col-md-6">
+          <h4 class="fw-bold mb-4 text-primary">DEVO</h4>
+          <p class="text-muted">© 2026 DEVO Store. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="d-flex gap-3 justify-content-center justify-content-md-end">
+            <a href="index.html" class="text-decoration-none text-muted">Home</a>
+            <a href="about.html" class="text-decoration-none text-muted">About</a>
+            <a href="contact.html" class="text-decoration-none text-muted">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script>
+    const grid = document.getElementById('products-grid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+
+    function displayProducts(filteredProducts) {
+        grid.innerHTML = '';
+        if (filteredProducts.length === 0) {
+            grid.innerHTML = '<div class="col-12 text-center py-5"><h3>No products found matching your criteria.</h3></div>';
+            return;
+        }
+        filteredProducts.forEach(p => {
+            grid.innerHTML += `
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="${p.image}" alt="${p.name}">
+                            <button class="add-to-cart-floating" onclick="addToCart(${p.id})">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <p class="text-primary fw-bold mb-1" style="font-size: 0.8rem;">${p.category}</p>
+                            <h5 class="product-name"><a href="product-details.html?id=${p.id}" class="text-decoration-none">${p.name}</a></h5>
+                            <p class="product-price">${p.price} EGP</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function filterProducts() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const category = categoryFilter.value;
+        const filtered = products.filter(p => {
+            const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+            const matchesCategory = category === 'all' || p.category === category;
+            return matchesSearch && matchesCategory;
+        });
+        displayProducts(filtered);
+    }
+
+    searchInput.addEventListener('input', filterProducts);
+    categoryFilter.addEventListener('change', filterProducts);
+
+    // Initial display
+    displayProducts(products);
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devo Store | Premium Fashion</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: #fa6603;
+        z-index: -1;
+    }
+    .hero-section img.hero-center {
+        max-width: 400px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/67369399-ff0a-4a4d-af85-708542115756.jpg" alt="Devo Logo">
+        DEVO
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a href="cart.html" class="nav-link glass d-flex align-items-center justify-content-center" style="border-radius: 50%; width: 45px; height: 45px; position: relative; background: #fff;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span class="cart-badge badge rounded-pill bg-danger" style="position: absolute; top: -5px; right: -5px; font-size: 0.6rem; display: none;">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section text-center">
+    <div class="hero-bg"></div>
+    <div class="container py-5">
+      <div class="row align-items-center justify-content-center">
+        <div class="col-lg-8 animate-in">
+          <img src="img/6a95cec3-8d1d-41fe-b977-dae532e13969.jfif" alt="Featured Product" class="hero-center mb-4">
+          <h1 class="hero-title">Shop the Latest Fashion</h1>
+          <p class="hero-subtitle mx-auto">Experience quality, comfort, and style with our signature collections. Premium materials, modern designs.</p>
+          <div class="d-flex gap-3 justify-content-center">
+            <a href="products.html" class="btn btn-primary-custom px-5">Explore Shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container mt-5">
+      <div class="text-center mb-5 animate-in">
+        <h6 class="text-primary fw-bold text-uppercase mb-2">Editor's Pick</h6>
+        <h2 class="fw-bold" style="font-size: 2.5rem;">Featured Collections</h2>
+      </div>
+      
+      <div id="featured-products" class="row g-4">
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 mt-5 border-top border-light-subtle bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h4 class="fw-bold mb-4 text-primary">DEVO</h4>
+          <p class="text-muted">Providing world-class streetwear and fashion accessories. Quality is our standard.</p>
+        </div>
+        <div class="col-md-2 offset-md-2">
+            <h6 class="fw-bold mb-4">Quick Links</h6>
+            <ul class="list-unstyled">
+                <li><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+                <li><a href="products.html" class="text-decoration-none text-muted">Shop</a></li>
+                <li><a href="about.html" class="text-decoration-none text-muted">About Us</a></li>
+            </ul>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <h6 class="fw-bold mb-4">Follow Us</h6>
+            <div class="d-flex gap-3 justify-content-md-end justify-content-center">
+                <a href="#" class="text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                <a href="#" class="text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const featuredContainer = document.getElementById('featured-products');
+        products.slice(0, 4).forEach(p => {
+            featuredContainer.innerHTML += `
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="${p.image}" alt="${p.name}">
+                            <button class="add-to-cart-floating" onclick="addToCart(${p.id})">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-name mb-1"><a href="product-details.html?id=${p.id}" class="text-decoration-none">${p.name}</a></h5>
+                            <p class="product-price mb-0">${p.price} EGP</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    });
+  </script>
+</body>
+</html>
